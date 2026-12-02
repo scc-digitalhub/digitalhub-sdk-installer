@@ -43,6 +43,3 @@ case "${1:-}" in
         exit 1
         ;;
 esac
-
-version=$(bumpver show -n --environ | sed -n 's/^CURRENT_VERSION=//p')
-python .github/scripts/sync_dependency_bounds.py "$version"
