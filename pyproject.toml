@@ -23,26 +23,41 @@ classifiers = [
 keywords = ["data", "dataops", "kubernetes"]
 requires-python = ">=3.10, <3.15"
 dependencies = [
-    "digitalhub[full]>=0.16.0, <0.17",
+    "digitalhub[full]>=0.16.1b3, <0.17",
 ]
 
 [project.optional-dependencies]
 basic = [
-    "digitalhub-runtime-python>=0.16.0, <0.17",
-    "digitalhub-runtime-container>=0.16.0, <0.17",
-    "digitalhub-runtime-modelserve>=0.16.0, <0.17",
+    "digitalhub-runtime-python>=0.16.1b3, <0.17",
+    "digitalhub-runtime-container>=0.16.1b3, <0.17",
+    "digitalhub-runtime-modelserve>=0.16.1b3, <0.17",
 ]
 all = [
-    "digitalhub-runtime-python>=0.16.0, <0.17",
-    "digitalhub-runtime-container>=0.16.0, <0.17",
-    "digitalhub-runtime-modelserve>=0.16.0, <0.17",
-    "digitalhub-runtime-dbt>=0.16.0, <0.17",
-    "digitalhub-runtime-flower>=0.16.0, <0.17",
-    "digitalhub-runtime-hera>=0.16.0, <0.17",
-    "digitalhub-runtime-hydra>=0.16.0, <0.17",
-    "digitalhub-runtime-ray>=0.16.0, <0.17",
-    "digitalhub-runtime-servicegraph>=0.16.0, <0.17",
-    "digitalhub-runtime-tvm>=0.16.0, <0.17",
+    "digitalhub-runtime-python>=0.16.1b3, <0.17",
+    "digitalhub-runtime-container>=0.16.1b3, <0.17",
+    "digitalhub-runtime-modelserve>=0.16.1b3, <0.17",
+    "digitalhub-runtime-dbt>=0.16.1b3, <0.17",
+    "digitalhub-runtime-flower>=0.16.1b3, <0.17",
+    "digitalhub-runtime-hera>=0.16.1b3, <0.17",
+    "digitalhub-runtime-hydra>=0.16.1b3, <0.17",
+    "digitalhub-runtime-ray>=0.16.1b3, <0.17",
+    "digitalhub-runtime-servicegraph>=0.16.1b3, <0.17",
+    "digitalhub-runtime-tvm>=0.16.1b3, <0.17",
+]
+localdbt = [
+    "digitalhub-runtime-dbt[local]>=0.16.1b3, <0.17",
+]
+localhera = [
+    "digitalhub-runtime-hera[local]>=0.16.1b3, <0.17",
+    "digitalhub-runtime-python>=0.16.1b3, <0.17",
+    "digitalhub-runtime-container>=0.16.1b3, <0.17",
+    "digitalhub-runtime-modelserve>=0.16.1b3, <0.17",
+    "digitalhub-runtime-dbt>=0.16.1b3, <0.17",
+    "digitalhub-runtime-flower>=0.16.1b3, <0.17",
+    "digitalhub-runtime-hydra>=0.16.1b3, <0.17",
+    "digitalhub-runtime-ray>=0.16.1b3, <0.17",
+    "digitalhub-runtime-servicegraph>=0.16.1b3, <0.17",
+    "digitalhub-runtime-tvm>=0.16.1b3, <0.17",
 ]
 
 [project.urls]
@@ -52,7 +67,7 @@ Homepage = "https://github.com/scc-digitalhub/digitalhub-sdk-installer"
 only-include = ["LICENSE"]
 
 [tool.bumpver]
-current_version = "0.16.0"
+current_version = "0.16.1b3"
 version_pattern = "MAJOR.MINOR.PATCH[PYTAGNUM]"
 commit_message = "Bump version {old_version} -> {new_version}"
 commit = false
