@@ -8,12 +8,16 @@ def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: sync_dependency_bounds.py VERSION")
 
-    version_match = re.fullmatch(r"(\d+)\.(\d+)\.\d+(?:[a-zA-Z]+\d*)?", sys.argv[1])
+    version = sys.argv[1]
+    version_match = re.fullmatch(r"(\d+)\.(\d+)\.\d+([a-zA-Z]+\d*)?", version)
     if version_match is None:
-        raise SystemExit(f"Unsupported release version: {sys.argv[1]}")
+        raise SystemExit(f"Unsupported release version: {version}")
 
-    major, minor = (int(part) for part in version_match.groups())
-    lower_bound = f"{major}.{minor}.0"
+    major, minor = int(version_match[1]), int(version_match[2])
+    is_prerelease = version_match[3] is not None
+    # A pre-release lower bound is needed so pip resolves the matching beta
+    # dependencies instead of the latest final release of the line.
+    lower_bound = version if is_prerelease else f"{major}.{minor}.0"
     upper_bound = f"{major}.{minor + 1}"
 
     pyproject_path = Path("pyproject.toml")
@@ -26,7 +30,7 @@ def main() -> None:
     digitalhub_dependencies = [
         dependency for dependency in dependencies if dependency.startswith("digitalhub")
     ]
-    constraint_pattern = re.compile(r">=\d+\.\d+\.\d+,\s*<\d+\.\d+")
+    constraint_pattern = re.compile(r">=\d+\.\d+\.\d+(?:[a-zA-Z]+\d*)?,\s*<\d+\.\d+")
     updated_text, count = constraint_pattern.subn(
         f">={lower_bound}, <{upper_bound}",
         pyproject_text,
@@ -38,7 +42,7 @@ def main() -> None:
         )
 
     pyproject_path.write_text(updated_text, encoding="utf-8")
-    print(f"Updated {count} Digitalhub dependency constraints for release line {major}.{minor}.")
+    print(f"Updated {count} Digitalhub dependency constraints to >={lower_bound}, <{upper_bound}.")
 
 
 if __name__ == "__main__":
