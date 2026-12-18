@@ -28,5 +28,5 @@ pip install "digitalhub-installer[all]"
 The `all` extra includes the three basic runtimes plus DBT, Flower, Hera, Hydra,
 Ray, Servicegraph, and TVM.
 
-The package supports Python `>=3.10, <3.15`. Uninstalling this meta-package does
+The package supports Python `>=3.10, <3.16`. Uninstalling this meta-package does
 not automatically uninstall its dependencies.
